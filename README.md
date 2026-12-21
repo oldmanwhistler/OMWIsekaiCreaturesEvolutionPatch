@@ -57,4 +57,4 @@ I'm playing with [Immortal Legacy](https://steamcommunity.com/sharedfiles/filede
 
 ![Splash](FIXME)
 
-keywords: FIXME
+keywords: ISEKAI RPG Leveling, ISEKAI CREATURES ADD-ON, Immortal Legacy, Pikachu I choose you

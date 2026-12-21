@@ -10,6 +10,15 @@
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="2.4.1" ExcludeAssets="runtime">
+      <IncludeAssets>compile; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="IsekaiLeveling">
+      <HintPath>C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\3657580708\Assemblies\IsekaiLeveling.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="IsekaiCreatures">
       <HintPath>C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\3757560461\Assemblies\IsekaiCreatures.dll</HintPath>
       <Private>false</Private>

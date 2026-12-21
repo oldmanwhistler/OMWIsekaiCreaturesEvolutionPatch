@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using IsekaiCreatures.Evolution;
+using IsekaiLeveling.MobRanking;
 using Verse;
 
 namespace OMW_IsekaiCreaturesEvolutionPatch;
@@ -43,7 +45,43 @@ public class HediffEvolutionCopyRuleDef : Def
 [StaticConstructorOnStartup]
 public static class EvolutionHediffTransfer
 {
-    static EvolutionHediffTransfer() => IsekaiCreatureEvolution.Evolved += CopyHediffs;
+    static EvolutionHediffTransfer()
+    {
+        var harmony = new Harmony("oldmanwhistler.IsekaiCreaturesEvolutionPatch");
+        var evolve = AccessTools.Method(typeof(IsekaiCreatureEvolution), "Evolve");
+        if (evolve != null)
+            harmony.Patch(evolve,
+                prefix: new HarmonyMethod(typeof(EvolutionHediffTransfer), nameof(EvolvePrefix)),
+                postfix: new HarmonyMethod(typeof(EvolutionHediffTransfer), nameof(EvolvePostfix)));
+        else
+            Log.Warning("[Isekai evolution patch] Could not find IsekaiCreatureEvolution.Evolve; hediff transfer patch was not applied.");
+    }
+
+    private struct EvolutionContext
+    {
+        public Map? map;
+        public IntVec3 position;
+    }
+
+    private static void EvolvePrefix(Pawn old, out EvolutionContext __state)
+    {
+        __state = new EvolutionContext { map = old?.MapHeld, position = old?.PositionHeld ?? IntVec3.Invalid };
+    }
+
+    private static void EvolvePostfix(Pawn old, string toDefName, EvolutionContext __state)
+    {
+        Map? map = __state.map;
+        IntVec3 position = __state.position;
+        if (old == null || map == null || !position.IsValid) return;
+        PawnKindDef target = DefDatabase<PawnKindDef>.GetNamedSilentFail(toDefName);
+        if (target == null) return;
+        foreach (Pawn candidate in map.mapPawns.AllPawnsSpawned)
+            if (candidate != old && candidate.Position == position && candidate.kindDef == target)
+            {
+                CopyHediffs(old, candidate);
+                return;
+            }
+    }
 
     private static void CopyHediffs(Pawn original, Pawn evolved)
     {
@@ -75,5 +113,36 @@ public static class EvolutionHediffTransfer
             if (settings.debugLogging)
                 Log.Message($"[Isekai evolution patch] copied {source.def.defName} to {evolved.LabelShort}; severity={copy.Severity}.");
         }
+    }
+}
+
+[StaticConstructorOnStartup]
+public static class EvolutionDevRankGizmo
+{
+    static EvolutionDevRankGizmo()
+    {
+        var harmony = new Harmony("oldmanwhistler.IsekaiCreaturesEvolutionPatch.DevRankGizmo");
+        var getGizmos = AccessTools.Method(typeof(Pawn), nameof(Pawn.GetGizmos));
+        if (getGizmos != null)
+            harmony.Patch(getGizmos, postfix: new HarmonyMethod(typeof(EvolutionDevRankGizmo), nameof(GetGizmosPostfix)));
+        else
+            Log.Warning("[Isekai evolution patch] Could not find Pawn.GetGizmos; dev rank gizmo was not installed.");
+    }
+
+    private static IEnumerable<Gizmo> GetGizmosPostfix(IEnumerable<Gizmo> __result, Pawn __instance)
+    {
+        foreach (Gizmo gizmo in __result)
+            yield return gizmo;
+
+        if (!Prefs.DevMode || __instance == null || !__instance.Drafted ||
+            __instance.def?.defName == null ||
+            !IsekaiCreatureEvolution.Chain.ContainsKey(__instance.def.defName))
+            yield break;
+
+        yield return new Command_Action
+        {
+            defaultLabel = "IsekaiEvolution.DevGrantRankXP".Translate(),
+            action = () => __instance.GetComp<MobRankComponent>()?.GainXP(10000, "Dev mode")
+        };
     }
 }

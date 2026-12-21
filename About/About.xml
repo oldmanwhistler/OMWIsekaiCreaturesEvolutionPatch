@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ModMetaData>
+  <name>[OMW] Isekai Creatures Evolution Patch</name>
+  <packageId>oldmanwhistler.IsekaiCreaturesEvolutionPatch</packageId>
+  <author>oldmanwhistler</author>
+  <description>FIXME
+</description>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>Poupun.IsekaiCreaturesAddon</packageId>
+      <displayName>ISEKAI CREATURES ADD-ON - Isekai RPG Leveling</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3757560461</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>Poupun.IsekaiCreaturesAddon</li>
+  </loadAfter>
+</ModMetaData>

@@ -18,7 +18,7 @@ namespace OMW_IsekaiCreaturesEvolutionPatch
             Settings = GetSettings<EvolutionSettings>();
         }
 
-        public override string SettingsCategory() => "Isekai evolution hediffs";
+        public override string SettingsCategory() => "IsekaiEvolution.SettingsTitle".Translate();
 
         public override void DoSettingsWindowContents(UnityEngine.Rect inRect)
         {

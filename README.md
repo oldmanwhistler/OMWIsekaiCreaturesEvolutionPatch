@@ -1,4 +1,4 @@
-# Isekai Creatures Evolution Patch
+# ISEKAI CREATURES Evolution Patch
 
 - EN: When your isekai pet evolves forms it will keep statuses (like immortality) from other mods.
 - ZH: 

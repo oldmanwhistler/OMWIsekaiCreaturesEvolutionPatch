@@ -78,12 +78,12 @@ public static class EvolutionHediffTransfer
         foreach (Pawn candidate in map.mapPawns.AllPawnsSpawned)
             if (candidate != old && candidate.Position == position && candidate.kindDef == target)
             {
-                CopyHediffs(old, candidate);
+                MoveHediffs(old, candidate);
                 return;
             }
     }
 
-    private static void CopyHediffs(Pawn original, Pawn evolved)
+    private static void MoveHediffs(Pawn original, Pawn evolved)
     {
         if (original?.health?.hediffSet == null || evolved?.health == null) return;
         EvolutionSettings settings = OMW_IsekaiCreaturesEvolutionPatchMod.Instance.Settings;
@@ -96,7 +96,7 @@ public static class EvolutionHediffTransfer
             if (source?.def == null) continue;
             bool allowed = settings.ShouldCopy(source.def);
             if (settings.debugLogging)
-                Log.Message($"[Isekai evolution patch] {(allowed ? "copying" : "skipping (blacklisted)")} {source.def.defName} on {source.Part?.Label ?? "whole pawn"}; severity={source.Severity}; source={source.ToString()}");
+                Log.Message($"[Isekai evolution patch] {(allowed ? "moving" : "leaving (blacklisted)")} {source.def.defName} on {source.Part?.Label ?? "whole pawn"}; severity={source.Severity}; source={source.ToString()}");
             if (!allowed) continue;
 
             BodyPartRecord? part = null;
@@ -104,14 +104,12 @@ public static class EvolutionHediffTransfer
                 part = evolved.RaceProps.body.AllParts.FirstOrDefault(p => p.def == source.Part.def && p.Label == source.Part.Label)
                     ?? evolved.RaceProps.body.AllParts.FirstOrDefault(p => p.def == source.Part.def);
 
-            Hediff copy = evolved.health.AddHediff(source.def, part);
-            if (copy == null) continue;
-            copy.Severity = source.Severity;
-            HediffComp_GetsPermanent srcPermanent = source.TryGetComp<HediffComp_GetsPermanent>();
-            HediffComp_GetsPermanent dstPermanent = copy.TryGetComp<HediffComp_GetsPermanent>();
-            if (srcPermanent != null && dstPermanent != null) dstPermanent.IsPermanent = srcPermanent.IsPermanent;
+            // Transfer the existing instance rather than making a fresh hediff: its severity,
+            // stage-related state, comps, and permanent-injury flag all travel with it.
+            original.health.RemoveHediff(source);
+            evolved.health.AddHediff(source, part);
             if (settings.debugLogging)
-                Log.Message($"[Isekai evolution patch] copied {source.def.defName} to {evolved.LabelShort}; severity={copy.Severity}.");
+                Log.Message($"[Isekai evolution patch] moved {source.def.defName} to {evolved.LabelShort}; severity={source.Severity}.");
         }
     }
 }

@@ -2,159 +2,26 @@
 <Defs>
   <OMW_IsekaiCreaturesEvolutionPatch.HediffEvolutionCopyRuleDef>
     <defName>ExportedEvolutionHediffBlacklist</defName>
-    <copy>false</copy>
+    
+    <copy>
+      <hediffs>
+        <li MayRequire="ludeon.rimworld.biotech">ImplantedIUD</li>
+        <li MayRequire="ludeon.rimworld.biotech">Lactating</li>
+        <li MayRequire="ludeon.rimworld.biotech">TubalLigation</li>
+        <li MayRequire="ludeon.rimworld.biotech">Vasectomy</li>      
+      </hediffs>
+    </copy>
+
+    <dontcopy>
     <hediffs>
-      <li MayRequire="ludeon.rimworld.royalty">Abasia</li>
-      <li>AcidBurn</li>
-      <li MayRequire="ludeon.rimworld.anomaly">AgonyPulse</li>
-      <li>AlcoholAddiction</li>
-      <li>Alzheimers</li>
-      <li>AmbrosiaAddiction</li>
-      <li>Anesthetic</li>
-      <li>Animal_Flu</li>
-      <li>Animal_Plague</li>
-      <li>Asthma</li>
-      <li MayRequire="ludeon.rimworld.anomaly">AwokenCorpse</li>
-      <li MayRequire="ludeon.rimworld.anomaly">AwokenHypnosis</li>
-      <li>BadBack</li>
-      <li>BeamWound</li>
-      <li MayRequire="ludeon.rimworld.anomaly">BioferriteExtracted</li>
-      <li MayRequire="ludeon.rimworld.ideology">BiosculptingSickness</li>
-      <li MayRequire="ludeon.rimworld.biotech">BioStarvation</li>
-      <li>Bite</li>
-      <li>Blindness</li>
-      <li MayRequire="ludeon.rimworld.anomaly">BlissLobotomy</li>
-      <li>BloodLoss</li>
-      <li MayRequire="ludeon.rimworld.anomaly">BloodRage</li>
-      <li MayRequire="ludeon.rimworld.royalty">BloodRot</li>
-      <li>BrainShock</li>
-      <li MayRequire="ludeon.rimworld.anomaly">BrainwipeComa</li>
-      <li>Bruise</li>
-      <li>Burn</li>
-      <li>Carcinoma</li>
-      <li>Cataract</li>
-      <li>CatatonicBreakdown</li>
-      <li>ChemicalBurn</li>
-      <li>ChemicalDamageModerate</li>
-      <li>ChemicalDamageSevere</li>
-      <li>Cirrhosis</li>
-      <li>CochlearImplant</li>
-      <li MayRequire="ludeon.rimworld.anomaly">CorpseTorment</li>
-      <li>Crack</li>
-      <li MayRequire="ludeon.rimworld.anomaly">CrumbledMind</li>
-      <li MayRequire="ludeon.rimworld.anomaly">CrumblingMind</li>
-      <li MayRequire="ludeon.rimworld.anomaly">CrumblingMindUndiagnosedCreepjoiner</li>
-      <li MayRequire="ludeon.rimworld.anomaly">CrumblingMindUndiagnosedDuplication</li>
-      <li>Crush</li>
-      <li>CryptosleepSickness</li>
-      <li MayRequire="ludeon.rimworld.anomaly">CubeComa</li>
-      <li MayRequire="ludeon.rimworld.anomaly">CubeInterest</li>
-      <li MayRequire="ludeon.rimworld.anomaly">CubeRage</li>
-      <li MayRequire="ludeon.rimworld.anomaly">CubeWithdrawal</li>
-      <li>Cut</li>
-      <li MayRequire="ludeon.rimworld.anomaly">DarknessExposure</li>
-      <li MayRequire="ludeon.rimworld.anomaly">DarkPsychicShock</li>
-      <li MayRequire="ludeon.rimworld.anomaly">DeathRefusalSickness</li>
-      <li MayRequire="ludeon.rimworld.biotech">Deathrest</li>
-      <li MayRequire="ludeon.rimworld.biotech">DeathrestExhaustion</li>
-      <li>Decayed</li>
-      <li>Dementia</li>
-      <li>DirtInEyes</li>
-      <li MayRequire="ludeon.rimworld.anomaly">DisruptorFlash</li>
-      <li>DrugOverdose</li>
-      <li MayRequire="ludeon.rimworld.anomaly">DuplicateSickness</li>
-      <li>ElectricalBurn</li>
-      <li MayRequire="ludeon.rimworld.anomaly">EnergyBolt</li>
-      <li>ExecutionCut</li>
-      <li>FibrousMechanites</li>
-      <li>Flu</li>
-      <li>FoodPoisoning</li>
-      <li>Frail</li>
-      <li MayRequire="ludeon.rimworld.anomaly">FrenzyField</li>
-      <li>Frostbite</li>
-      <li MayRequire="ludeon.rimworld.anomaly">Ghoul</li>
-      <li>GoJuiceAddiction</li>
-      <li>GravelInEyes</li>
-      <li MayRequire="ludeon.rimworld.odyssey">GravNausea</li>
-      <li>Gunshot</li>
-      <li>GutWorms</li>
-      <li>Hangover</li>
-      <li>HearingLoss</li>
-      <li>HeartArteryBlockage</li>
-      <li>HeartAttack</li>
-      <li>Heatstroke</li>
-      <li MayRequire="ludeon.rimworld.royalty">HungerMaker</li>
-      <li>Hypothermia</li>
-      <li>HypothermicSlowdown</li>
-      <li MayRequire="ludeon.rimworld.biotech">InfantIllness</li>
-      <li MayRequire="ludeon.rimworld.biotech">InterruptedDeathrest</li>
-      <li MayRequire="ludeon.rimworld.anomaly">JuggernautSerum</li>
-      <li MayRequire="ludeon.rimworld.anomaly">LightExposure</li>
-      <li>LuciferiumAddiction</li>
-      <li>LungRot</li>
-      <li>LungRotExposure</li>
-      <li>Malaria</li>
-      <li>Malnutrition</li>
-      <li MayRequire="ludeon.rimworld.anomaly">MeatHunger</li>
-      <li MayRequire="ludeon.rimworld.anomaly">MetalhorrorSpeedBoost</li>
-      <li MayRequire="ludeon.rimworld.anomaly">MindNumbSerum</li>
-      <li>Misc</li>
-      <li>MissingBodyPart</li>
-      <li>MudInEyes</li>
-      <li>MuscleParasites</li>
-      <li MayRequire="ludeon.rimworld.anomaly">NeurosisPulse</li>
-      <li>OrganDecay</li>
-      <li MayRequire="ludeon.rimworld.anomaly">OrganDecayCreepjoiner</li>
-      <li MayRequire="ludeon.rimworld.anomaly">OrganDecayUndiagnosedCreepjoiner</li>
-      <li MayRequire="ludeon.rimworld.anomaly">OrganDecayUndiagnosedDuplicaton</li>
-      <li MayRequire="ludeon.rimworld.anomaly">PainField</li>
+      <li>Denture</li>
       <li>PegLeg</li>
-      <li>Plague</li>
-      <li MayRequire="ludeon.rimworld.anomaly">PleasurePulse</li>
-      <li MayRequire="ludeon.rimworld.royalty">PsychicBlindness</li>
-      <li MayRequire="ludeon.rimworld.royalty">PsychicBreakdown</li>
-      <li MayRequire="ludeon.rimworld.royalty">PsychicBurden</li>
-      <li>PsychicComa</li>
-      <li>PsychicHangover</li>
-      <li MayRequire="ludeon.rimworld.anomaly">PsychicInjury</li>
-      <li MayRequire="ludeon.rimworld.anomaly">PsychicInjurySkin</li>
-      <li MayRequire="ludeon.rimworld.anomaly">PsychicInjurySolid</li>
-      <li>PsychicShock</li>
-      <li MayRequire="ludeon.rimworld.royalty">PsychicVertigo</li>
-      <li>PsychiteAddiction</li>
-      <li MayRequire="ludeon.rimworld.anomaly">RageSpeed</li>
-      <li MayRequire="ludeon.rimworld.biotech">RegenerationComa</li>
-      <li MayRequire="ludeon.rimworld.anomaly">ResurrectionComa</li>
-      <li>ResurrectionPsychosis</li>
-      <li>ResurrectionSickness</li>
-      <li MayRequire="ludeon.rimworld.anomaly">RevenantHypnosis</li>
-      <li MayRequire="ludeon.rimworld.anomaly">Rising</li>
-      <li>SandInEyes</li>
-      <li MayRequire="ludeon.rimworld.biotech">ScanningSickness</li>
-      <li>Scaria</li>
-      <li>ScariaInfection</li>
-      <li>Scratch</li>
-      <li>SensoryMechanites</li>
-      <li MayRequire="ludeon.rimworld.anomaly">Shambler</li>
-      <li MayRequire="ludeon.rimworld.anomaly">ShamblerCorpse</li>
-      <li>Shredded</li>
-      <li>SleepingSickness</li>
-      <li MayRequire="ludeon.rimworld.anomaly">SleepSuppression</li>
-      <li>Stab</li>
-      <li>Sterilized</li>
-      <li>SurgicalCut</li>
-      <li>ToxicBuildup</li>
-      <li MayRequire="ludeon.rimworld.odyssey">VacuumBurn</li>
-      <li MayRequire="ludeon.rimworld.odyssey">VacuumExposure</li>
-      <li MayRequire="ludeon.rimworld.anomaly">VoidShock</li>
-      <li MayRequire="ludeon.rimworld.anomaly">Voidsight</li>
-      <li MayRequire="ludeon.rimworld.odyssey">VolcanicAsh</li>
-      <li>WakeUpAddiction</li>
-      <li>WaterInEyes</li>
-      <li>WoundInfection</li>
-      <li MayRequire="ludeon.rimworld.biotech">XenogerminationComa</li>
-      <li MayRequire="ludeon.rimworld.biotech">XenogermLossShock</li>
-      <li MayRequire="ludeon.rimworld.biotech">XenogermReplicating</li>
+      <li>SimpleProstheticArm</li>
+      <li>SimpleProstheticHeart</li>
+      <li>SimpleProstheticLeg</li>
+      <li>WoodenFoot</li>
+      <li>WoodenHand</li>
     </hediffs>
+    </dontcopy>
   </OMW_IsekaiCreaturesEvolutionPatch.HediffEvolutionCopyRuleDef>
 </Defs>

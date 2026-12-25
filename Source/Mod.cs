@@ -198,10 +198,7 @@ namespace OMW_IsekaiCreaturesEvolutionPatch
         {
             return def.defName + "\n\n" + def.description + "\n\n" +
                    "Class: " + def.hediffClass.FullName + "\n" +
-                   "Description: " + (def.descriptionShort ?? "") + "\n" +
-                   "Inspect: " + (def.inspectString ?? "") + "\n" +
-                   "Extra tooltip: " + (def.extraTooltip ?? "") + "\n" +
-                   "Override tooltip: " + (def.overrideTooltip ?? "");
+                   "Description: " + (def.descriptionShort ?? "") + "\n";
         }
 
         private static void AppendHediffList(StringBuilder xml, string listName, IEnumerable<HediffDef> defs)

@@ -165,7 +165,7 @@ public static class EvolutionDevRankGizmo
         foreach (Gizmo gizmo in __result)
             yield return gizmo;
 
-        if (!Prefs.DevMode || __instance == null || !__instance.Drafted ||
+        if (!Prefs.DevMode || __instance == null ||
             __instance.def?.defName == null ||
             !IsekaiCreatureEvolution.Chain.ContainsKey(__instance.def.defName))
             yield break;

@@ -22,21 +22,39 @@ namespace OMW_IsekaiCreaturesEvolutionPatch
 
         public override void DoSettingsWindowContents(UnityEngine.Rect inRect)
         {
-            Listing_Standard listing = new();
-            listing.Begin(inRect);
-            listing.CheckboxLabeled("IsekaiEvolution.DebugLogging".Translate(), ref Settings.debugLogging,
-                "IsekaiEvolution.DebugLoggingTooltip".Translate());
-            listing.GapLine();
-            listing.Label("IsekaiEvolution.HediffCopyInstructions".Translate());
-            listing.Gap(6f);
-            listing.End();
+            float tabWidth = inRect.width / 3f;
+            string[] tabLabels = { "IsekaiEvolution.TabControls".Translate(), "IsekaiEvolution.TabBadHediffs".Translate(), "IsekaiEvolution.TabGoodHediffs".Translate() };
+            for (int i = 0; i < tabLabels.Length; i++)
+            {
+                UnityEngine.Rect tabRect = new(inRect.x + i * tabWidth, inRect.y, tabWidth - 4f, 30f);
+                if (Widgets.ButtonText(tabRect, tabLabels[i])) activeTab = i;
+            }
 
-            UnityEngine.Rect scrollRect = new(inRect.x, inRect.y + 92f, inRect.width, inRect.height - 132f);
+            UnityEngine.Rect contentRect = new(inRect.x, inRect.y + 38f, inRect.width, inRect.height - 38f);
+            if (activeTab == 0)
+            {
+                Listing_Standard controls = new();
+                controls.Begin(contentRect);
+                controls.CheckboxLabeled("IsekaiEvolution.DebugLogging".Translate(), ref Settings.debugLogging,
+                    "IsekaiEvolution.DebugLoggingTooltip".Translate());
+                controls.GapLine();
+                controls.Label("IsekaiEvolution.HediffCopyInstructions".Translate());
+                controls.Gap(12f);
+                UnityEngine.Rect exportRect = controls.GetRect(30f);
+                if (Widgets.ButtonText(exportRect, "IsekaiEvolution.ExportBlacklist".Translate()))
+                    ExportBlacklist();
+                controls.End();
+                return;
+            }
+
+            UnityEngine.Rect scrollRect = contentRect;
             UnityEngine.Rect viewRect = new(0f, 0f, scrollRect.width - 20f, 50000f);
             Widgets.BeginScrollView(scrollRect, ref scrollPosition, viewRect);
             Listing_Standard rows = new();
             rows.Begin(viewRect);
+            bool showBad = activeTab == 1;
             foreach (var group in DefDatabase<HediffDef>.AllDefsListForReading
+                         .Where(d => d.isBad == showBad)
                          .OrderBy(d => d.modContentPack?.Name ?? "Unknown", System.StringComparer.OrdinalIgnoreCase)
                          .ThenBy(d => d.label, System.StringComparer.OrdinalIgnoreCase)
                          .GroupBy(d => d.modContentPack?.Name ?? "Unknown", System.StringComparer.OrdinalIgnoreCase))
@@ -62,10 +80,6 @@ namespace OMW_IsekaiCreaturesEvolutionPatch
             }
             rows.End();
             Widgets.EndScrollView();
-
-            UnityEngine.Rect exportRect = new(inRect.x, inRect.yMax - 34f, inRect.width, 30f);
-            if (Widgets.ButtonText(exportRect, "IsekaiEvolution.ExportBlacklist".Translate()))
-                ExportBlacklist();
         }
 
         private void ExportBlacklist()
@@ -101,5 +115,6 @@ namespace OMW_IsekaiCreaturesEvolutionPatch
         }
 
         private static UnityEngine.Vector2 scrollPosition;
+        private static int activeTab;
     }
 }

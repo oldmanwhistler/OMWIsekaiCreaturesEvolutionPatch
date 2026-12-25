@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Security;
@@ -35,6 +36,24 @@ namespace OMW_IsekaiCreaturesEvolutionPatch
             {
                 Listing_Standard controls = new();
                 controls.Begin(contentRect);
+                UnityEngine.Rect modeRect = controls.GetRect(30f);
+                string modeLabel = Settings.hediffMode switch
+                {
+                    EvolutionHediffMode.HediffsAll => "IsekaiEvolution.ModeAll".Translate().ToString(),
+                    EvolutionHediffMode.HediffsGood => "IsekaiEvolution.ModeGood".Translate().ToString(),
+                    _ => "IsekaiEvolution.ModeCustom".Translate().ToString()
+                };
+                if (Widgets.ButtonText(modeRect, modeLabel))
+                {
+                    List<FloatMenuOption> options = new()
+                    {
+                        new FloatMenuOption("IsekaiEvolution.ModeAll".Translate(), () => Settings.hediffMode = EvolutionHediffMode.HediffsAll),
+                        new FloatMenuOption("IsekaiEvolution.ModeGood".Translate(), () => Settings.hediffMode = EvolutionHediffMode.HediffsGood),
+                        new FloatMenuOption("IsekaiEvolution.ModeCustom".Translate(), () => Settings.hediffMode = EvolutionHediffMode.HediffsCustom)
+                    };
+                    Find.WindowStack.Add(new FloatMenu(options));
+                }
+                controls.Gap(8f);
                 controls.CheckboxLabeled("IsekaiEvolution.DebugLogging".Translate(), ref Settings.debugLogging,
                     "IsekaiEvolution.DebugLoggingTooltip".Translate());
                 controls.GapLine();
@@ -47,7 +66,16 @@ namespace OMW_IsekaiCreaturesEvolutionPatch
                 return;
             }
 
-            UnityEngine.Rect scrollRect = contentRect;
+            Listing_Standard hediffIntro = new();
+            hediffIntro.Begin(contentRect);
+            string explanationKey = Settings.hediffMode == EvolutionHediffMode.HediffsCustom
+                ? "IsekaiEvolution.HediffCustomExplanation"
+                : activeTab == 1 && Settings.hediffMode == EvolutionHediffMode.HediffsGood
+                    ? "IsekaiEvolution.BadHediffsGoodExplanation"
+                    : "IsekaiEvolution.HediffKeptExplanation";
+            hediffIntro.Label(explanationKey.Translate());
+            hediffIntro.End();
+            UnityEngine.Rect scrollRect = new(inRect.x, contentRect.y + 32f, contentRect.width, contentRect.height - 32f);
             UnityEngine.Rect viewRect = new(0f, 0f, scrollRect.width - 20f, 50000f);
             Widgets.BeginScrollView(scrollRect, ref scrollPosition, viewRect);
             Listing_Standard rows = new();
@@ -66,8 +94,10 @@ namespace OMW_IsekaiCreaturesEvolutionPatch
                     bool enabled = Settings.ShouldCopy(def);
                     bool next = enabled;
                     UnityEngine.Rect row = rows.GetRect(28f);
-                    Widgets.CheckboxLabeled(row, def.LabelCap + " (" + def.defName + ")", ref next);
-                    if (next != enabled) Settings.SetCopyEnabled(def, next);
+                    Widgets.CheckboxLabeled(row, def.LabelCap + " (" + def.defName + ")", ref next,
+                        Settings.hediffMode != EvolutionHediffMode.HediffsCustom);
+                    if (Settings.hediffMode == EvolutionHediffMode.HediffsCustom && next != enabled)
+                        Settings.SetCopyEnabled(def, next);
                     string fullInfo = def.defName + "\n\n" + def.description + "\n\n" +
                         "Class: " + def.hediffClass.FullName + "\n" +
                         "Description: " + (def.descriptionShort ?? "") + "\n" +

@@ -7,13 +7,23 @@ using Verse;
 
 namespace OMW_IsekaiCreaturesEvolutionPatch;
 
+public enum EvolutionHediffMode
+{
+    HediffsAll,
+    HediffsGood,
+    HediffsCustom
+}
+
 public class EvolutionSettings : ModSettings
 {
     public bool debugLogging = true;
+    public EvolutionHediffMode hediffMode = EvolutionHediffMode.HediffsCustom;
     public List<string> blacklistedHediffs = new();
 
     public bool ShouldCopy(HediffDef def)
     {
+        if (hediffMode == EvolutionHediffMode.HediffsAll) return true;
+        if (hediffMode == EvolutionHediffMode.HediffsGood) return !def.isBad;
         if (blacklistedHediffs.Contains(def.defName)) return false;
         foreach (HediffEvolutionCopyRuleDef rule in DefDatabase<HediffEvolutionCopyRuleDef>.AllDefsListForReading)
             if (rule.copy == false && rule.hediffs != null && rule.hediffs.Contains(def)) return false;
@@ -22,6 +32,7 @@ public class EvolutionSettings : ModSettings
 
     public void SetCopyEnabled(HediffDef def, bool enabled)
     {
+        if (hediffMode != EvolutionHediffMode.HediffsCustom) return;
         if (enabled) blacklistedHediffs.RemoveAll(x => x == def.defName);
         else if (!blacklistedHediffs.Contains(def.defName)) blacklistedHediffs.Add(def.defName);
     }
@@ -30,6 +41,7 @@ public class EvolutionSettings : ModSettings
     {
         base.ExposeData();
         Scribe_Values.Look(ref debugLogging, "debugLogging", true);
+        Scribe_Values.Look(ref hediffMode, "hediffMode", EvolutionHediffMode.HediffsCustom);
         Scribe_Collections.Look(ref blacklistedHediffs, "blacklistedHediffs", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit && blacklistedHediffs == null)
             blacklistedHediffs = new List<string>();

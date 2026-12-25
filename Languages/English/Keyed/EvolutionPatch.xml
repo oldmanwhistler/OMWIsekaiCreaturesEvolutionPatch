@@ -4,6 +4,12 @@
   <IsekaiEvolution.TabControls>Controls</IsekaiEvolution.TabControls>
   <IsekaiEvolution.TabBadHediffs>Bad Hediffs</IsekaiEvolution.TabBadHediffs>
   <IsekaiEvolution.TabGoodHediffs>Good Hediffs</IsekaiEvolution.TabGoodHediffs>
+  <IsekaiEvolution.ModeAll>Creature evolution keeps all hediffs</IsekaiEvolution.ModeAll>
+  <IsekaiEvolution.ModeGood>Creature evolution keeps all good hediffs</IsekaiEvolution.ModeGood>
+  <IsekaiEvolution.ModeCustom>Creature evolution keeps custom hediffs</IsekaiEvolution.ModeCustom>
+  <IsekaiEvolution.HediffKeptExplanation>These hediffs will be kept during creature evolution.</IsekaiEvolution.HediffKeptExplanation>
+  <IsekaiEvolution.BadHediffsGoodExplanation>These hediffs will not be kept during creature evolution.</IsekaiEvolution.BadHediffsGoodExplanation>
+  <IsekaiEvolution.HediffCustomExplanation>Checkmark means these hediffs will be kept during creature evolution.</IsekaiEvolution.HediffCustomExplanation>
   <IsekaiEvolution.DebugLogging>Enable evolution hediff debug logging</IsekaiEvolution.DebugLogging>
   <IsekaiEvolution.DebugLoggingTooltip>Log each hediff found during evolution, whether it is copied or skipped, and the result on the evolved creature.</IsekaiEvolution.DebugLoggingTooltip>
   <IsekaiEvolution.HediffCopyInstructions>Hediffs are copied by default. Uncheck a hediff to prevent it from being copied. Hover over a row for its full definition information. XML rule defs from other mods can also disable copying.</IsekaiEvolution.HediffCopyInstructions>

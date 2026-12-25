@@ -4,16 +4,12 @@
     <defName>ExportedEvolutionHediffBlacklist</defName>
     
     <copy>
-      <hediffs>
-        <li MayRequire="ludeon.rimworld.biotech">ImplantedIUD</li>
-        <li MayRequire="ludeon.rimworld.biotech">Lactating</li>
-        <li MayRequire="ludeon.rimworld.biotech">TubalLigation</li>
-        <li MayRequire="ludeon.rimworld.biotech">Vasectomy</li>      
-      </hediffs>
+      <li MayRequire="ludeon.rimworld.biotech">ImplantedIUD</li>
+      <li MayRequire="ludeon.rimworld.biotech">Lactating</li>
+      <li MayRequire="ludeon.rimworld.biotech">TubalLigation</li>
+      <li MayRequire="ludeon.rimworld.biotech">Vasectomy</li>
     </copy>
-
     <dontcopy>
-    <hediffs>
       <li>Denture</li>
       <li>PegLeg</li>
       <li>SimpleProstheticArm</li>
@@ -21,7 +17,6 @@
       <li>SimpleProstheticLeg</li>
       <li>WoodenFoot</li>
       <li>WoodenHand</li>
-    </hediffs>
     </dontcopy>
   </OMW_IsekaiCreaturesEvolutionPatch.HediffEvolutionCopyRuleDef>
 </Defs>

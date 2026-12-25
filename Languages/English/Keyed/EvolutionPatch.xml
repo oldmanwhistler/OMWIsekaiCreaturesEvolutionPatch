@@ -14,6 +14,6 @@
   <IsekaiEvolution.DebugLoggingTooltip>Log each hediff found during evolution, whether it is copied or skipped, and the result on the evolved creature.</IsekaiEvolution.DebugLoggingTooltip>
   <IsekaiEvolution.HediffCopyInstructions>Hediffs are copied by default. Uncheck a hediff to prevent it from being copied. Hover over a row for its full definition information. XML rule defs from other mods can also disable copying.</IsekaiEvolution.HediffCopyInstructions>
   <IsekaiEvolution.DevGrantRankXP>DEV: grant IsekaiXP</IsekaiEvolution.DevGrantRankXP>
-  <IsekaiEvolution.ExportBlacklist>Export hediff blacklist XML</IsekaiEvolution.ExportBlacklist>
-  <IsekaiEvolution.ExportComplete>Hediff blacklist exported to {0}</IsekaiEvolution.ExportComplete>
+  <IsekaiEvolution.ExportBlacklist>Export custom hediff XML</IsekaiEvolution.ExportBlacklist>
+  <IsekaiEvolution.ExportComplete>Custom hediff XML exported to {0}</IsekaiEvolution.ExportComplete>
 </LanguageData>

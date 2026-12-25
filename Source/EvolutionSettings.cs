@@ -19,15 +19,29 @@ public class EvolutionSettings : ModSettings
     public bool debugLogging = true;
     public EvolutionHediffMode hediffMode = EvolutionHediffMode.HediffsCustom;
     public List<string> blacklistedHediffs = new();
+    public bool customBadHediffsInitialized;
 
     public bool ShouldCopy(HediffDef def)
     {
         if (hediffMode == EvolutionHediffMode.HediffsAll) return true;
         if (hediffMode == EvolutionHediffMode.HediffsGood) return !def.isBad;
-        if (blacklistedHediffs.Contains(def.defName)) return false;
         foreach (HediffEvolutionCopyRuleDef rule in DefDatabase<HediffEvolutionCopyRuleDef>.AllDefsListForReading)
-            if (rule.copy == false && rule.hediffs != null && rule.hediffs.Contains(def)) return false;
+            if (rule.copy != null && rule.copy.Contains(def)) return true;
+
+        foreach (HediffEvolutionCopyRuleDef rule in DefDatabase<HediffEvolutionCopyRuleDef>.AllDefsListForReading)
+            if (rule.dontcopy != null && rule.dontcopy.Contains(def)) return false;
+
+        if (blacklistedHediffs.Contains(def.defName)) return false;
         return true;
+    }
+
+    public void InitializeCustomBadHediffs()
+    {
+        if (customBadHediffsInitialized) return;
+        foreach (HediffDef def in DefDatabase<HediffDef>.AllDefsListForReading)
+            if (def.isBad && !blacklistedHediffs.Contains(def.defName))
+                blacklistedHediffs.Add(def.defName);
+        customBadHediffsInitialized = true;
     }
 
     public void SetCopyEnabled(HediffDef def, bool enabled)
@@ -42,6 +56,7 @@ public class EvolutionSettings : ModSettings
         base.ExposeData();
         Scribe_Values.Look(ref debugLogging, "debugLogging", true);
         Scribe_Values.Look(ref hediffMode, "hediffMode", EvolutionHediffMode.HediffsCustom);
+        Scribe_Values.Look(ref customBadHediffsInitialized, "customBadHediffsInitialized", false);
         Scribe_Collections.Look(ref blacklistedHediffs, "blacklistedHediffs", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit && blacklistedHediffs == null)
             blacklistedHediffs = new List<string>();
@@ -50,8 +65,8 @@ public class EvolutionSettings : ModSettings
 
 public class HediffEvolutionCopyRuleDef : Def
 {
-    public required List<HediffDef> hediffs;
-    public bool copy = true;
+    public List<HediffDef> copy = new();
+    public List<HediffDef> dontcopy = new();
 }
 
 [StaticConstructorOnStartup]

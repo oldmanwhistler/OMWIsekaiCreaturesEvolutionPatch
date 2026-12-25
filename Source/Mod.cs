@@ -78,15 +78,16 @@ namespace OMW_IsekaiCreaturesEvolutionPatch
             Listing_Standard listing = new();
             listing.Begin(contentRect);
             DrawModeSelector(listing);
+           
+            listing.GapLine();
             listing.Gap(8f);
             listing.CheckboxLabeled(
                 "IsekaiEvolution.DebugLogging".Translate(),
                 ref Settings.debugLogging,
                 "IsekaiEvolution.DebugLoggingTooltip".Translate());
-            listing.GapLine();
-            listing.Label("IsekaiEvolution.HediffCopyInstructions".Translate());
             listing.Gap(12f);
 
+            listing.GapLine();
             UnityEngine.Rect resetRect = listing.GetRect(30f);
             if (Widgets.ButtonText(resetRect, "IsekaiEvolution.ResetCustomList".Translate()))
             {
@@ -95,6 +96,7 @@ namespace OMW_IsekaiCreaturesEvolutionPatch
             }
             listing.Gap(6f);
 
+            listing.GapLine();
             UnityEngine.Rect exportRect = listing.GetRect(30f);
             if (Widgets.ButtonText(exportRect, "IsekaiEvolution.ExportCustomList".Translate()))
                 ExportHediffRules();
@@ -103,6 +105,8 @@ namespace OMW_IsekaiCreaturesEvolutionPatch
 
         private void DrawModeSelector(Listing_Standard listing)
         {
+            listing.Gap(12f);
+            listing.Label("IsekaiEvolution.HediffModeInstructions".Translate());
             UnityEngine.Rect modeRect = listing.GetRect(30f);
             string currentModeKey = Settings.hediffMode switch
             {

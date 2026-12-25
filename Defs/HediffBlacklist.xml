@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <OMW_IsekaiCreaturesEvolutionPatch.HediffEvolutionCopyRuleDef>
-    <defName>ExportedEvolutionHediffBlacklist</defName>
+    <defName>ExportedEvolutionCustomList</defName>
     
     <copy>
       <li MayRequire="ludeon.rimworld.biotech">ImplantedIUD</li>

@@ -18,7 +18,7 @@ public class EvolutionSettings : ModSettings
 {
     public bool debugLogging = true;
     public EvolutionHediffMode hediffMode = EvolutionHediffMode.HediffsCustom;
-    public List<string> blacklistedHediffs = new();
+    public List<string> customList = new();
     public bool customBadHediffsInitialized;
 
     public bool ShouldCopy(HediffDef def)
@@ -31,24 +31,30 @@ public class EvolutionSettings : ModSettings
         foreach (HediffEvolutionCopyRuleDef rule in DefDatabase<HediffEvolutionCopyRuleDef>.AllDefsListForReading)
             if (rule.dontcopy != null && rule.dontcopy.Contains(def)) return false;
 
-        if (blacklistedHediffs.Contains(def.defName)) return false;
+        if (customList.Contains(def.defName)) return false;
         return true;
     }
 
     public void InitializeCustomBadHediffs()
     {
         if (customBadHediffsInitialized) return;
+        ResetCustomListToDefault();
+    }
+
+    public void ResetCustomListToDefault()
+    {
+        customList.Clear();
         foreach (HediffDef def in DefDatabase<HediffDef>.AllDefsListForReading)
-            if (def.isBad && !blacklistedHediffs.Contains(def.defName))
-                blacklistedHediffs.Add(def.defName);
+            if (def.isBad && !customList.Contains(def.defName))
+                customList.Add(def.defName);
         customBadHediffsInitialized = true;
     }
 
     public void SetCopyEnabled(HediffDef def, bool enabled)
     {
         if (hediffMode != EvolutionHediffMode.HediffsCustom) return;
-        if (enabled) blacklistedHediffs.RemoveAll(x => x == def.defName);
-        else if (!blacklistedHediffs.Contains(def.defName)) blacklistedHediffs.Add(def.defName);
+        if (enabled) customList.RemoveAll(x => x == def.defName);
+        else if (!customList.Contains(def.defName)) customList.Add(def.defName);
     }
 
     public override void ExposeData()
@@ -56,10 +62,10 @@ public class EvolutionSettings : ModSettings
         base.ExposeData();
         Scribe_Values.Look(ref debugLogging, "debugLogging", true);
         Scribe_Values.Look(ref hediffMode, "hediffMode", EvolutionHediffMode.HediffsCustom);
-        Scribe_Values.Look(ref customBadHediffsInitialized, "customBadHediffsInitialized", false);
-        Scribe_Collections.Look(ref blacklistedHediffs, "blacklistedHediffs", LookMode.Value);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit && blacklistedHediffs == null)
-            blacklistedHediffs = new List<string>();
+        Scribe_Values.Look(ref customBadHediffsInitialized, "customDefaultsInitialized", false);
+        Scribe_Collections.Look(ref customList, "customList", LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit && customList == null)
+            customList = new List<string>();
     }
 }
 
@@ -123,7 +129,7 @@ public static class EvolutionHediffTransfer
             if (source?.def == null) continue;
             bool allowed = settings.ShouldCopy(source.def);
             if (settings.debugLogging)
-                Log.Message($"[Isekai evolution patch] {(allowed ? "moving" : "leaving (blacklisted)")} {source.def.defName} on {source.Part?.Label ?? "whole pawn"}; severity={source.Severity}; source={source.ToString()}");
+                Log.Message($"[Isekai evolution patch] {(allowed ? "moving" : "leaving (disabled by settings)")} {source.def.defName} on {source.Part?.Label ?? "whole pawn"}; severity={source.Severity}; source={source.ToString()}");
             if (!allowed) continue;
 
             BodyPartRecord? part = null;

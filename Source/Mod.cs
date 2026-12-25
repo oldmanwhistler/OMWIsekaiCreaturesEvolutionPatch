@@ -87,8 +87,16 @@ namespace OMW_IsekaiCreaturesEvolutionPatch
             listing.Label("IsekaiEvolution.HediffCopyInstructions".Translate());
             listing.Gap(12f);
 
+            UnityEngine.Rect resetRect = listing.GetRect(30f);
+            if (Widgets.ButtonText(resetRect, "IsekaiEvolution.ResetCustomList".Translate()))
+            {
+                Settings.ResetCustomListToDefault();
+                WriteSettings();
+            }
+            listing.Gap(6f);
+
             UnityEngine.Rect exportRect = listing.GetRect(30f);
-            if (Widgets.ButtonText(exportRect, "IsekaiEvolution.ExportBlacklist".Translate()))
+            if (Widgets.ButtonText(exportRect, "IsekaiEvolution.ExportCustomList".Translate()))
                 ExportHediffRules();
             listing.End();
         }
@@ -232,7 +240,7 @@ namespace OMW_IsekaiCreaturesEvolutionPatch
             xml.AppendLine("<?xml version=\"1.0\" encoding=\"utf-8\"?>");
             xml.AppendLine("<Defs>");
             xml.AppendLine("  <OMW_IsekaiCreaturesEvolutionPatch.HediffEvolutionCopyRuleDef>");
-            xml.AppendLine("    <defName>ExportedEvolutionHediffBlacklist</defName>");
+            xml.AppendLine("    <defName>ExportedEvolutionCustomList</defName>");
             AppendHediffList(xml, "copy", copyDefs);
             AppendHediffList(xml, "dontcopy", dontCopyDefs);
             xml.AppendLine("  </OMW_IsekaiCreaturesEvolutionPatch.HediffEvolutionCopyRuleDef>");
@@ -240,7 +248,7 @@ namespace OMW_IsekaiCreaturesEvolutionPatch
 
             Directory.CreateDirectory(GenFilePaths.ConfigFolderPath);
             string path = Path.Combine(
-                GenFilePaths.ConfigFolderPath, "IsekaiEvolutionHediffBlacklist.xml");
+                GenFilePaths.ConfigFolderPath, "IsekaiEvolutionCustomList.xml");
             File.WriteAllText(path, xml.ToString(), Encoding.UTF8);
             WriteSettings();
             Messages.Message(

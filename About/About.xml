@@ -3,7 +3,11 @@
   <name>[OMW] ISEKAI CREATURES Evolution Patch</name>
   <packageId>oldmanwhistler.IsekaiCreaturesEvolutionPatch</packageId>
   <author>oldmanwhistler</author>
-  <description>FIXME
+  <description>
+- When pets from the Isekai Creatures Add-on "evolve" they will now keep the statuses/hediffs from their previous evolution.
+  - Without this patch you'll lose bionics, or modded statuses (hediffs) after evolution.
+- Mod settings menu that lets you configure what statuses are copied.
+- Default configuration only copied positive statuses so "evolving" cures negative statuses.
 </description>
   <supportedVersions>
     <li>1.7</li>

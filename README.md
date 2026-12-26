@@ -64,7 +64,7 @@ Only patches `IsekaiCreatureEvolution.Evolve()` so no performance impact.
 ## Links
 
 - [Changelog](https://github.com/oldmanwhistler/OMWIsekaiCreaturesEvolutionPatch/blob/main/Docs/CHANGELOG.md)
-- [Steam](FIXME)
+- [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3863285815)
 - [GitHub](https://github.com/oldmanwhistler/OMWIsekaiCreaturesEvolutionPatch)
 - [AI Disclosure](https://github.com/oldmanwhistler/OMWIsekaiCreaturesEvolutionPatch/blob/main/Docs/AI.md)
 - [MIT License](https://github.com/oldmanwhistler/OMWIsekaiCreaturesEvolutionPatch/blob/main/LICENSE)

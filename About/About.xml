@@ -34,4 +34,5 @@
     <li>brrainz.harmony</li>
     <li>Poupun.IsekaiCreaturesAddon</li>
   </loadAfter>
+  <modVersion>1.0.1</modVersion>
 </ModMetaData>

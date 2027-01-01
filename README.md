@@ -22,7 +22,7 @@ I'm playing with [Immortal Legacy](https://steamcommunity.com/sharedfiles/filede
 ## Technical Details
 
 - Safe to add to save. Save to remove from save.
-- Tested with [678 mods](https://github.com/oldmanwhistler/OMWIsekaiCreaturesEvolutionPatch/blob/main/Docs/tests/Modlist.md).
+- Tested with 751 mods.
 
 ### Mod Settings
 
@@ -59,7 +59,7 @@ Only patches `IsekaiCreatureEvolution.Evolve()` so no performance impact.
 
 ## Language Support
 
-- English prepared for keyed translations. I will add support for any languages requested in comments.
+- English and Russian. Prepared for keyed translations. I will add support for any languages requested in comments.
 
 ## Links
 

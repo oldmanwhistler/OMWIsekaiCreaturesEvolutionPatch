@@ -17,4 +17,7 @@
   <IsekaiEvolution.ExportCustomList>Export custom hediff XML</IsekaiEvolution.ExportCustomList>
   <IsekaiEvolution.ResetCustomList>Reset custom list to default</IsekaiEvolution.ResetCustomList>
   <IsekaiEvolution.ExportComplete>Custom hediff XML exported to {0}</IsekaiEvolution.ExportComplete>
+  <IsekaiEvolution.TooltipClass>Class: {0}</IsekaiEvolution.TooltipClass>
+  <IsekaiEvolution.TooltipDescription>Description: {0}</IsekaiEvolution.TooltipDescription>
+  <IsekaiEvolution.UnknownMod>Unknown</IsekaiEvolution.UnknownMod>
 </LanguageData>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <IsekaiEvolution.SettingsTitle>ISEKAI CREATURES Evolution Patch</IsekaiEvolution.SettingsTitle>
+  <IsekaiEvolution.TabControls>Управление</IsekaiEvolution.TabControls>
+  <IsekaiEvolution.TabBadHediffs>Вредные состояния</IsekaiEvolution.TabBadHediffs>
+  <IsekaiEvolution.TabGoodHediffs>Полезные состояния</IsekaiEvolution.TabGoodHediffs>
+  <IsekaiEvolution.ModeAll>При эволюции существо сохраняет все состояния</IsekaiEvolution.ModeAll>
+  <IsekaiEvolution.ModeGood>При эволюции существо сохраняет все полезные состояния</IsekaiEvolution.ModeGood>
+  <IsekaiEvolution.ModeCustom>При эволюции существо сохраняет выбранные состояния</IsekaiEvolution.ModeCustom>
+  <IsekaiEvolution.HediffKeptExplanation>Эти состояния сохраняются при эволюции существа.</IsekaiEvolution.HediffKeptExplanation>
+  <IsekaiEvolution.BadHediffsGoodExplanation>Эти состояния не сохраняются при эволюции существа.</IsekaiEvolution.BadHediffsGoodExplanation>
+  <IsekaiEvolution.HediffCustomExplanation>Отмеченные состояния сохраняются при эволюции существа.</IsekaiEvolution.HediffCustomExplanation>
+  <IsekaiEvolution.DebugLogging>Отладочный журнал состояний при эволюции</IsekaiEvolution.DebugLogging>
+  <IsekaiEvolution.DebugLoggingTooltip>Записывать в журнал каждое состояние, найденное при эволюции: переносится оно или пропускается, а также результат у эволюционировавшего существа.</IsekaiEvolution.DebugLoggingTooltip>
+  <IsekaiEvolution.HediffModeInstructions>Выберите, что происходит с состояниями при эволюции: переносить все, только полезные или по своему списку.</IsekaiEvolution.HediffModeInstructions>
+  <IsekaiEvolution.DevGrantRankXP>DEV: выдать опыт Isekai</IsekaiEvolution.DevGrantRankXP>
+  <IsekaiEvolution.ExportCustomList>Экспортировать свой список в XML</IsekaiEvolution.ExportCustomList>
+  <IsekaiEvolution.ResetCustomList>Сбросить свой список по умолчанию</IsekaiEvolution.ResetCustomList>
+  <IsekaiEvolution.ExportComplete>XML со списком состояний сохранён в {0}</IsekaiEvolution.ExportComplete>
+  <IsekaiEvolution.TooltipClass>Класс: {0}</IsekaiEvolution.TooltipClass>
+  <IsekaiEvolution.TooltipDescription>Описание: {0}</IsekaiEvolution.TooltipDescription>
+  <IsekaiEvolution.UnknownMod>Неизвестный мод</IsekaiEvolution.UnknownMod>
+</LanguageData>

@@ -1,7 +1,14 @@
 /.atlas
+/.circinus
+/.circinus-graph
 /ArtSources
 1.*/Assemblies/**
 /Assemblies/**
 /Source/obj/**
 README.md.bbcode
 *.dds.zstd
+Hediffs/**
+.circinus/buildlog.json
+.circinus/schematic.json
+.circinus/buildlog.json
+.circinus/looks.json

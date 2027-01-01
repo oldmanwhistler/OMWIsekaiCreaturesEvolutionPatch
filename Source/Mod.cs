@@ -170,11 +170,11 @@ namespace OMW_IsekaiCreaturesEvolutionPatch
 
             IEnumerable<HediffDef> defs = DefDatabase<HediffDef>.AllDefsListForReading
                 .Where(def => def.isBad == showBadHediffs)
-                .OrderBy(def => def.modContentPack?.Name ?? "Unknown", System.StringComparer.OrdinalIgnoreCase)
+                .OrderBy(def => def.modContentPack?.Name ?? "IsekaiEvolution.UnknownMod".Translate().ToString(), System.StringComparer.OrdinalIgnoreCase)
                 .ThenBy(def => def.label, System.StringComparer.OrdinalIgnoreCase);
 
             foreach (IGrouping<string, HediffDef> group in defs.GroupBy(
-                         def => def.modContentPack?.Name ?? "Unknown",
+                         def => def.modContentPack?.Name ?? "IsekaiEvolution.UnknownMod".Translate().ToString(),
                          System.StringComparer.OrdinalIgnoreCase))
             {
                 listing.Label(group.Key);
@@ -209,8 +209,8 @@ namespace OMW_IsekaiCreaturesEvolutionPatch
         private static string BuildHediffTooltip(HediffDef def)
         {
             return def.defName + "\n\n" + def.description + "\n\n" +
-                   "Class: " + def.hediffClass.FullName + "\n" +
-                   "Description: " + (def.descriptionShort ?? "") + "\n";
+                   "IsekaiEvolution.TooltipClass".Translate(def.hediffClass.FullName) + "\n" +
+                   "IsekaiEvolution.TooltipDescription".Translate(def.descriptionShort ?? "") + "\n";
         }
 
         private static void AppendHediffList(StringBuilder xml, string listName, IEnumerable<HediffDef> defs)
